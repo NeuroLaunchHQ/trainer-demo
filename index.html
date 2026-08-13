@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alex Rivera | Personal Trainer - Book Your Free Demo Session</title>
+  <meta name="description" content="Book a free 30-minute demo training session with certified personal trainer Alex Rivera. Weight loss, strength training, online coaching, and nutrition plans.">
+  <meta property="og:title" content="Alex Rivera | Personal Trainer">
+  <meta property="og:description" content="Book your free 30-minute demo training session today.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #FF4D00;
+      --primary-dark: #E64500;
+      --secondary: #0A192F;
+      --bg: #FAFAF9;
+      --surface: #FFFFFF;
+      --text: #1A1A1A;
+      --muted: #6B7280;
+      --light-gray: #F3F4F6;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.08);
+      --shadow-lg: 0 20px 50px rgba(0,0,0,0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4 { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 0.02em; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 92%; max-width: 1160px; margin: 0 auto; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 28px; border-radius: 999px; font-weight: 700; font-size: 0.95rem;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      border: none; cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--primary); color: #fff;
+      box-shadow: 0 8px 20px rgba(255,77,0,0.35);
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(255,77,0,0.45); }
+    .btn-secondary {
+      background: var(--secondary); color: #fff;
+    }
+    .btn-secondary:hover { background: #142a4a; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--text); border: 2px solid var(--text);
+    }
+    .btn-outline:hover { background: var(--text); color: #fff; }
+
+    /* Navigation */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(250,250,249,0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      transition: box-shadow 0.2s ease;
+    }
+    .nav.scrolled { box-shadow: var(--shadow); }
+    .nav .container { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-family: 'Oswald', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--secondary); }
+    .logo span { color: var(--primary); }
+    .nav-menu { display: flex; align-items: center; gap: 32px; list-style: none; }
+    .nav-menu a { font-weight: 600; font-size: 0.9rem; color: var(--text); transition: color 0.2s; }
+    .nav-menu a:hover { color: var(--primary); }
+    .nav-cta { display: none; }
+    .nav-toggle {
+      display: none; flex-direction: column; gap: 5px; background: none; border: none; cursor: pointer;
+    }
+    .nav-toggle span { width: 26px; height: 3px; background: var(--text); border-radius: 2px; transition: 0.3s; }
+    .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .nav-toggle.active span:nth-child(2) { opacity: 0; }
+    .nav-toggle.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+    /* Hero */
+    .hero {
+      padding: 140px 0 90px; min-height: 100vh; display: flex; align-items: center;
+      background: linear-gradient(135deg, var(--bg) 0%, #fff 50%, #fff0e8 100%);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; top: -10%; right: -10%; width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(255,77,0,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .hero-tag {
+      display: inline-block; background: rgba(255,77,0,0.1); color: var(--primary);
+      padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 0.8rem; margin-bottom: 18px;
+    }
+    .hero h1 { font-size: clamp(2.6rem, 5.5vw, 4.8rem); line-height: 1.05; color: var(--secondary); margin-bottom: 20px; }
+    .hero h1 span { color: var(--primary); }
+    .hero p { font-size: 1.15rem; color: var(--muted); max-width: 480px; margin-bottom: 32px; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-image {
+      position: relative; border-radius: var(--radius); overflow: hidden;
+      box-shadow: var(--shadow-lg); transform: perspective(1000px) rotateY(-3deg);
+    }
+    .hero-image img { width: 100%; height: 520px; object-fit: cover; }
+    .hero-badge {
+      position: absolute; bottom: 24px; left: 24px; background: var(--secondary); color: #fff;
+      padding: 18px 24px; border-radius: var(--radius); box-shadow: var(--shadow-lg);
+    }
+    .hero-badge strong { display: block; font-size: 1.6rem; font-family: 'Oswald', sans-serif; }
+    .hero-badge span { font-size: 0.85rem; opacity: 0.85; }
+    .trust { display: flex; gap: 28px; margin-top: 36px; flex-wrap: wrap; }
+    .trust div strong { display: block; font-size: 1.3rem; color: var(--secondary); }
+    .trust div span { font-size: 0.85rem; color: var(--muted); }
+
+    /* Sections */
+    section { padding: 90px 0; }
+    .section-header { max-width: 640px; margin-bottom: 52px; }
+    .section-header h2 { font-size: clamp(2rem, 4vw, 2.8rem); color: var(--secondary); margin-bottom: 14px; }
+    .section-header p { color: var(--muted); font-size: 1.05rem; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-img { border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+    .about-img img { width: 100%; height: 460px; object-fit: cover; }
+    .about-text h2 { margin-bottom: 18px; }
+    .about-text p { color: var(--muted); margin-bottom: 18px; }
+    .certs { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; }
+    .cert-tag {
+      background: var(--light-gray); color: var(--text); padding: 8px 14px; border-radius: 999px;
+      font-size: 0.85rem; font-weight: 600;
+    }
+    .specialties { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 28px; }
+    .specialty { display: flex; align-items: center; gap: 12px; font-weight: 600; }
+    .specialty svg { width: 22px; height: 22px; color: var(--primary); flex-shrink: 0; }
+
+    /* Services */
+    .services { background: var(--surface); }
+    .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .service-card {
+      background: var(--bg); border-radius: var(--radius); padding: 32px 24px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      border: 1px solid rgba(0,0,0,0.04);
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+    .service-icon {
+      width: 56px; height: 56px; border-radius: 14px; background: rgba(255,77,0,0.1);
+      display: flex; align-items: center; justify-content: center; margin-bottom: 20px;
+    }
+    .service-icon svg { width: 28px; height: 28px; color: var(--primary); }
+    .service-card h3 { font-size: 1.15rem; margin-bottom: 10px; color: var(--secondary); }
+    .service-card p { font-size: 0.92rem; color: var(--muted); }
+
+    /* Testimonials */
+    .testimonial-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .testimonial-card {
+      background: var(--surface); border-radius: var(--radius); padding: 32px;
+      box-shadow: var(--shadow); border: 1px solid rgba(0,0,0,0.04);
+    }
+    .stars { color: #FFB800; margin-bottom: 14px; font-size: 1.1rem; letter-spacing: 2px; }
+    .testimonial-card p { color: var(--text); font-size: 1rem; margin-bottom: 24px; line-height: 1.7; }
+    .testimonial-author { display: flex; align-items: center; gap: 14px; }
+    .testimonial-author img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary); }
+    .testimonial-author strong { display: block; font-size: 0.95rem; color: var(--secondary); }
+    .testimonial-author span { font-size: 0.8rem; color: var(--muted); }
+
+    /* Booking */
+    .booking { background: var(--secondary); color: #fff; text-align: center; }
+    .booking h2 { color: #fff; margin-bottom: 12px; }
+    .booking > .container > p { color: rgba(255,255,255,0.75); max-width: 560px; margin: 0 auto 40px; }
+    .calendly-wrapper {
+      background: #fff; border-radius: var(--radius); overflow: hidden; max-width: 800px;
+      margin: 0 auto; box-shadow: var(--shadow-lg);
+    }
+    .calendly-fallback {
+      padding: 40px; text-align: center; background: var(--surface); color: var(--text);
+    }
+
+    /* Footer */
+    footer { background: #050a12; color: #fff; padding: 70px 0 30px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 48px; margin-bottom: 50px; }
+    .footer-brand .logo { color: #fff; margin-bottom: 16px; }
+    .footer-brand p { color: rgba(255,255,255,0.65); font-size: 0.95rem; margin-bottom: 20px; }
+    .socials { display: flex; gap: 12px; }
+    .socials a {
+      width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.08);
+      display: flex; align-items: center; justify-content: center; transition: background 0.2s;
+    }
+    .socials a:hover { background: var(--primary); }
+    .socials a svg { width: 18px; height: 18px; }
+    footer h4 { color: #fff; font-size: 1rem; margin-bottom: 18px; }
+    footer ul { list-style: none; }
+    footer li { margin-bottom: 10px; }
+    footer a { color: rgba(255,255,255,0.65); font-size: 0.95rem; transition: color 0.2s; }
+    footer a:hover { color: var(--primary); }
+    .insta-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .insta-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; }
+    .insta-embeds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .insta-embeds blockquote { margin: 0 !important; min-width: 0 !important; width: 100% !important; }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08); padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      color: rgba(255,255,255,0.5); font-size: 0.85rem;
+    }
+
+    /* Reveal animation */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Mobile */
+    @media (max-width: 900px) {
+      .hero-grid, .about-grid { grid-template-columns: 1fr; }
+      .hero-image { order: -1; transform: none; }
+      .hero-image img { height: 360px; }
+      .hero-badge { left: 16px; bottom: 16px; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .testimonial-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+    }
+    @media (max-width: 640px) {
+      .nav-menu {
+        position: fixed; top: 72px; left: 0; right: 0; height: calc(100vh - 72px); z-index: 1001;
+        background: var(--bg); flex-direction: column; padding: 40px 0;
+        transform: translateX(100%); transition: transform 0.3s ease;
+        box-shadow: var(--shadow-lg);
+      }
+      .nav-menu.open { transform: translateX(0); }
+      .nav-toggle { display: flex; }
+      .nav-cta { display: inline-flex; }
+      .hero { padding: 120px 0 70px; }
+      .hero h1 { font-size: 2.6rem; }
+      .hero-actions { flex-direction: column; }
+      .hero-actions .btn { width: 100%; }
+      .service-grid { grid-template-columns: 1fr; }
+      .specialties { grid-template-columns: 1fr; }
+      section { padding: 64px 0; }
+      .trust { gap: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="nav" id="nav">
+    <div class="container">
+      <a href="#" class="logo">ALEX<span>RIVERA</span></a>
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#testimonials">Results</a></li>
+        <li><a href="#booking">Book Demo</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li class="nav-cta"><a href="#booking" class="btn btn-primary">Free Demo</a></li>
+      </ul>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div class="hero-content reveal">
+        <span class="hero-tag">Certified Personal Trainer</span>
+        <h1>Train Smarter.<br><span>Get Results.</span></h1>
+        <p>Book your free 30-minute demo session and leave with a personalized plan built around your goals, schedule, and fitness level.</p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-primary">Book Your Free Demo</a>
+          <a href="#services" class="btn btn-outline">Explore Training</a>
+        </div>
+        <div class="trust">
+          <div><strong>8+</strong><span>Years Experience</span></div>
+          <div><strong>500+</strong><span>Clients Trained</span></div>
+          <div><strong>4.9★</strong><span>Average Rating</span></div>
+        </div>
+      </div>
+      <div class="hero-image reveal">
+        <img src="https://images.pexels.com/photos/34100808/pexels-photo-34100808.jpeg" alt="Alex Rivera coaching a client through a strength workout">
+        <div class="hero-badge"><strong>Free</strong><span>30-min demo session</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div class="about-img reveal">
+        <img src="https://images.pexels.com/photos/4218662/pexels-photo-4218662.jpeg" alt="Alex Rivera personal trainer portrait">
+      </div>
+      <div class="about-text reveal">
+        <h2>Meet Your Coach</h2>
+        <p>I'm Alex Rivera, a certified personal trainer and nutrition coach based in Los Angeles. I help busy people build strength, lose weight, and feel confident without spending hours in the gym.</p>
+        <p>My approach combines evidence-based programming, habit coaching, and accountability — so results stick long after the session ends.</p>
+        <div class="certs">
+          <span class="cert-tag">NASM-CPT</span>
+          <span class="cert-tag">Precision Nutrition L1</span>
+          <span class="cert-tag">FMS Certified</span>
+          <span class="cert-tag">CPR/AED</span>
+        </div>
+        <div class="specialties">
+          <div class="specialty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Weight Loss</div>
+          <div class="specialty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Strength Training</div>
+          <div class="specialty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Muscle Building</div>
+          <div class="specialty"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>Nutrition Coaching</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>How We Train</h2>
+        <p>Flexible coaching options designed to fit your lifestyle and deliver measurable progress.</p>
+      </div>
+      <div class="service-grid">
+        <div class="service-card reveal">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>1-on-1 Training</h3>
+          <p>Private sessions tailored to your goals with hands-on form correction and progressive programming.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Group Classes</h3>
+          <p>High-energy small group workouts that build strength, endurance, and community.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+          <h3>Online Coaching</h3>
+          <p>Custom training plans, video check-ins, and messaging support — train anywhere on your schedule.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+          <h3>Nutrition Plans</h3>
+          <p>Simple, sustainable meal guidance that complements your training and accelerates results.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Client Results</h2>
+        <p>Real people. Real progress. Here's what training together looks like.</p>
+      </div>
+      <div class="testimonial-grid">
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p>"I lost 22 lbs in 12 weeks and finally feel strong. Alex made every workout challenging but never overwhelming."</p>
+          <div class="testimonial-author">
+            <img src="https://images.pexels.com/photos/31420959/pexels-photo-31420959.jpeg" alt="John Doe client photo">
+            <div><strong>John Doe</strong><span>Lost 22 lbs</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p>"The online coaching fit perfectly with my travel schedule. My deadlift PR jumped 40 lbs in two months."</p>
+          <div class="testimonial-author">
+            <img src="https://images.pexels.com/photos/14950779/pexels-photo-14950779.jpeg" alt="David Park client photo">
+            <div><strong>David Park</strong><span>Strength client</span></div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p>"Best investment I've made in myself. The nutrition plan was simple, and the accountability kept me consistent."</p>
+          <div class="testimonial-author">
+            <img src="https://images.pexels.com/photos/12545836/pexels-photo-12545836.png" alt="Thomas client photo">
+            <div><strong>Thomas</strong><span>12-week transformation</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="booking" id="booking">
+    <div class="container">
+      <h2 class="reveal">Book Your Free Demo</h2>
+      <p class="reveal">Pick a time that works for you. We'll discuss your goals, assess your movement, and map out a plan.</p>
+      <div class="calendly-wrapper reveal">
+        <div class="calendly-inline-widget" data-url="https://calendly.com/neurolaunch-test/intro-call" style="min-width:320px;height:700px;"></div>
+        <div class="calendly-fallback" id="calendly-fallback" style="display:none;">
+          <p>Can't see the calendar?</p>
+          <a href="https://calendly.com/neurolaunch-test/intro-call" target="_blank" class="btn btn-primary" style="margin-top:12px;">Open Calendly</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo">ALEX<span>RIVERA</span></div>
+          <p>Helping you build a stronger, healthier life through personalized training and nutrition coaching.</p>
+          <div class="socials">
+            <a href="https://instagram.com" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+            <a href="https://youtube.com" aria-label="YouTube" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg></a>
+            <a href="https://tiktok.com" aria-label="TikTok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:alex@alexriverafitness.com">alex@alexriverafitness.com</a></li>
+            <li><a href="tel:+15551234567">(555) 123-4567</a></li>
+            <li><a href="#booking">Book a session</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>On Instagram</h4>
+          <!-- Real feed: paste your post URLs into IG_POSTS in the script at the
+               bottom of this file. Uses Instagram's official (free, no token) embeds.
+               Leave it empty to keep the static grid below. -->
+          <div class="insta-embeds" id="insta-embeds" hidden></div>
+          <div class="insta-grid" id="insta-grid">
+            <a href="https://instagram.com" target="_blank" rel="noopener"><img src="./images/insta-1.jpg" alt="Workout photo 1" loading="lazy"></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener"><img src="./images/insta-2.jpg" alt="Workout photo 2" loading="lazy"></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener"><img src="./images/insta-3.jpg" alt="Workout photo 3" loading="lazy"></a>
+            <a href="https://instagram.com" target="_blank" rel="noopener"><img src="./images/insta-4.jpg" alt="Workout photo 4" loading="lazy"></a>
+          </div>
+        </div>
+
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Alex Rivera Fitness. All rights reserved.</span>
+        <span>Designed for results.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav toggle
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-menu');
+    navToggle.addEventListener('click', () => {
+      navToggle.classList.toggle('active');
+      navMenu.classList.toggle('open');
+    });
+    navMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navToggle.classList.remove('active');
+        navMenu.classList.remove('open');
+      });
+    });
+
+    // Header shadow on scroll
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach(el => observer.observe(el));
+
+    // Calendly fallback: show button if widget doesn't load in 4s
+    setTimeout(() => {
+      const widget = document.querySelector('.calendly-inline-widget');
+      if (widget && widget.children.length === 0) {
+        document.getElementById('calendly-fallback').style.display = 'block';
+      }
+    }, 4000);
+
+    /* ---------------------------------------------------------------
+       INSTAGRAM FEED (free, no API key, no backend)
+       Paste the URLs of the posts you want to show. Instagram's official
+       embed script renders them live — captions, likes and images stay in
+       sync with the real post. Leave the array empty to keep the static grid.
+       Example: 'https://www.instagram.com/p/CxAbCdEfGhI/'
+    --------------------------------------------------------------- */
+    const IG_POSTS = [
+      // 'https://www.instagram.com/p/POST_ID_1/',
+      // 'https://www.instagram.com/p/POST_ID_2/',
+      // 'https://www.instagram.com/p/POST_ID_3/',
+      // 'https://www.instagram.com/p/POST_ID_4/',
+    ];
+
+    if (IG_POSTS.length) {
+      const embedBox = document.getElementById('insta-embeds');
+      const staticGrid = document.getElementById('insta-grid');
+      embedBox.hidden = false;
+      staticGrid.hidden = true;
+      embedBox.innerHTML = IG_POSTS.slice(0, 4).map(url => (
+        '<blockquote class="instagram-media" data-instgrm-permalink="' + url +
+        '" data-instgrm-version="14"><a href="' + url + '">View on Instagram</a></blockquote>'
+      )).join('');
+      const igScript = document.createElement('script');
+      igScript.async = true;
+      igScript.src = 'https://www.instagram.com/embed.js';
+      igScript.onload = () => window.instgrm && window.instgrm.Embeds.process();
+      document.body.appendChild(igScript);
+      // If Instagram is blocked/unavailable, fall back to the static grid.
+      setTimeout(() => {
+        if (!embedBox.querySelector('iframe')) {
+          embedBox.hidden = true;
+          staticGrid.hidden = false;
+        }
+      }, 5000);
+    }
+  </script>
+
+
+  <!-- Calendly embed script -->
+  <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+</body>
+</html>
+
